@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>کارت دعوت عروسی</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400..700&display=swap" rel="stylesheet">
+    <audio id="bgaudio" autoplay loop>
+        <source src="03 Lover.mp3" type="audio/mpeg">
+        <source src="03 Lover.mp3" type="audio/ogg">
+    </audio>
+</head>
+<body>
+    <div class="invitation-container">
+        <div class="card"> 
+            <h2> بنام خالق عشق </h2>    
+        </div>
+
+        <div class="names">  
+            <span class="name-item" id="raha">رها</span> 
+            <span class="connector">💕</span>
+            <span class="name-item" id="hamed">حامد</span>
+        </div>
+
+        <div class="quote"> 
+            <p class="line1">دل به دلدار سپردن کار هر دلدار نیست</p>
+            <p class="line2">من به تو جان میسپارم، دل که قابل‌دار نیست</p>
+        </div>
+
+        <div class="calender">
+            <div class="month"> 
+                <span class="year">شهریور</span>  
+                1404
+            </div>
+            <div class="numbers">    
+                <span>22</span>
+                <span>21</span>
+                <span>20</span>
+                <span class="highlight">19</span>
+                <span>18</span>
+                <span>17</span>
+                <span>16</span>
+            </div>
+        </div>
+        
+        <div class="footer"> 
+            در زیباترین شب زندگی ما، حضورتان روشنایی جشن‌مان خواهد شد
+            <br>  
+            احمدآباد مستوفی ، باغ تالار ملودی
+        </div>
+    </div>
+    <div class="music-controls">
+        <button class="music-btn" id="playPauseBtn">▶️</button>
+        <span class="song-title" data-title="Taylor Swift - Lover">Taylor Swift - Lover</span>
+        <input type="range" class="volume-slider" id="volumeSlider" min="0" max="100" value="40">
+        <button class="music-btn" id="muteBtn">🔊</button>
+    </div>
+    <script>
+        const audio = document.getElementById("bgaudio");
+        const playPauseBtn = document.getElementById("playPauseBtn");
+        const volumeSlider = document.getElementById("volumeSlider");
+        const muteBtn = document.getElementById("muteBtn");
+        let isMuted = false;
+        let previousVolume = 0.4;
+
+        if (audio) {
+            audio.volume = 0.4;
+            playPauseBtn.addEventListener('click', () => {
+                if (audio.paused) {
+                    audio.play();
+                    playPauseBtn.textContent = '⏸️';
+                } else {
+                    audio.pause();
+                    playPauseBtn.textContent = '▶️';
+                }
+            });
+            volumeSlider.addEventListener('input', (e) => {
+                const volume = e.target.value / 100;
+                audio.volume = volume;
+                previousVolume = volume;
+                
+                if (volume === 0) {
+                    muteBtn.textContent = '🔇';
+                    isMuted = true;
+                } else {
+                    muteBtn.textContent = '🔊';
+                    isMuted = false;
+                }
+            });
+
+            muteBtn.addEventListener('click', () => {
+                if (isMuted) {
+                    audio.volume = previousVolume;
+                    volumeSlider.value = previousVolume * 100;
+                    muteBtn.textContent = '🔊';
+                    isMuted = false;
+                } else {
+                    previousVolume = audio.volume;
+                    audio.volume = 0;
+                    volumeSlider.value = 0;
+                    muteBtn.textContent = '🔇';
+                    isMuted = true;
+                }
+            });
+
+            audio.addEventListener('ended', () => {
+                playPauseBtn.textContent = '▶️';
+            });
+
+            audio.addEventListener('play', () => {
+                playPauseBtn.textContent = '⏸️';
+            });
+
+            audio.addEventListener('pause', () => {
+                playPauseBtn.textContent = '▶️';
+            });
+        }
+    </script>
+</body>
+</html>
